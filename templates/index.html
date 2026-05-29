@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planti. | Amazon 竞品采集工作台</title>
+<style>
+:root {
+  --bg: oklch(0.975 0.009 104);
+  --panel: oklch(0.995 0.004 104);
+  --panel-soft: oklch(0.958 0.021 111);
+  --line: oklch(0.902 0.018 104);
+  --text: oklch(0.245 0.034 126);
+  --muted: oklch(0.565 0.026 124);
+  --faint: oklch(0.705 0.022 122);
+  --green: oklch(0.545 0.142 138);
+  --green-deep: oklch(0.38 0.104 138);
+  --green-soft: oklch(0.905 0.088 132);
+  --amber: oklch(0.78 0.148 78);
+  --red: oklch(0.61 0.18 28);
+  --shadow: 0 22px 55px rgba(60, 78, 57, .09);
+  --shadow-soft: 0 10px 24px rgba(60, 78, 57, .07);
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+button, input { font: inherit; }
+
+button {
+  border: 0;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 232px minmax(680px, 1fr) 336px;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 20px;
+  background: color-mix(in oklch, var(--panel) 92%, var(--green-soft));
+  border-right: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  font-size: 20px;
+  font-weight: 760;
+}
+
+.brand-mark {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--green);
+  color: oklch(0.985 0.01 120);
+  box-shadow: 0 8px 18px rgba(79, 144, 68, .22);
+}
+
+.nav-section {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-title {
+  margin: 10px 0 4px;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 760;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--muted);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background .18s ease-out, color .18s ease-out;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: oklch(0.932 0.053 131);
+  color: var(--green-deep);
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
+.help-card {
+  margin-top: auto;
+  padding: 18px;
+  border: 1px solid oklch(0.86 0.071 132);
+  border-radius: var(--radius);
+  background: oklch(0.912 0.095 129);
+  color: var(--green-deep);
+}
+
+.help-badge {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  margin: -34px auto 12px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--green);
+  box-shadow: var(--shadow-soft);
+  font-weight: 800;
+}
+
+.help-card strong {
+  display: block;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.help-card p {
+  margin: 0 0 14px;
+  color: color-mix(in oklch, var(--green-deep) 75%, var(--muted));
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.main {
+  padding: 28px 32px 32px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+h1 {
+  margin-bottom: 4px;
+  color: oklch(0.205 0.034 126);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 780;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search {
+  position: relative;
+  width: 280px;
+}
+
+.search svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--faint);
+}
+
+.search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px 0 40px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.search input:focus,
+.field input:focus {
+  border-color: oklch(0.69 0.124 135);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--green-soft) 45%, transparent);
+}
+
+.icon-button,
+.avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color .18s ease-out, color .18s ease-out, transform .18s ease-out;
+}
+
+.icon-button:hover {
+  color: var(--green-deep);
+  border-color: oklch(0.82 0.06 132);
+}
+
+.avatar {
+  overflow: hidden;
+  color: var(--green-deep);
+  background: oklch(0.91 0.094 88);
+  font-weight: 800;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, .78fr);
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.hero-card {
+  position: relative;
+  min-height: 232px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 78% 24%, rgba(165, 207, 123, .34), transparent 24%),
+    radial-gradient(ellipse at 83% 80%, rgba(35, 77, 45, .76), transparent 34%),
+    linear-gradient(90deg, rgba(19, 35, 24, .92), rgba(25, 58, 35, .82) 52%, rgba(48, 92, 48, .58));
+  box-shadow: var(--shadow);
+}
+
+.hero-card::before,
+.hero-card::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px 999px 12px 999px;
+  background: linear-gradient(135deg, oklch(0.39 0.075 145), oklch(0.72 0.103 132));
+  opacity: .78;
+  transform-origin: bottom center;
+}
+
+.hero-card::before {
+  right: 90px;
+  bottom: -26px;
+  width: 118px;
+  height: 220px;
+  transform: rotate(-28deg);
+}
+
+.hero-card::after {
+  right: 6px;
+  bottom: -38px;
+  width: 104px;
+  height: 196px;
+  opacity: .54;
+  transform: rotate(26deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 430px;
+  padding: 34px;
+  color: oklch(0.97 0.014 120);
+}
+
+.hero-kicker {
+  margin-bottom: 12px;
+  color: oklch(0.81 0.118 133);
+  font-size: 12px;
+  font-weight: 760;
+  text-transform: uppercase;
+}
+
+.hero-card h2 {
+  max-width: 390px;
+  font-size: 28px;
+  line-height: 1.12;
+  font-weight: 780;
+}
+
+.hero-card p {
+  max-width: 410px;
+  margin-top: 12px;
+  color: oklch(0.84 0.018 118);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform .16s ease-out, box-shadow .16s ease-out, background .16s ease-out, border-color .16s ease-out;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible,
+.icon-button:focus-visible,
+.nav-item:focus-visible {
+  outline: 3px solid color-mix(in oklch, var(--green-soft) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.btn-primary {
+  color: oklch(0.985 0.01 120);
+  background: var(--green);
+  box-shadow: 0 12px 22px rgba(69, 128, 61, .18);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--green) 86%, oklch(0.36 0.11 140));
+}
+
+.btn-secondary {
+  color: oklch(0.96 0.008 120);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .42);
+}
+
+.btn-quiet {
+  color: var(--green-deep);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.btn-danger {
+  color: oklch(0.99 0.008 30);
+  background: var(--red);
+}
+
+.stats-card {
+  position: relative;
+  min-height: 232px;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid oklch(0.872 0.077 132);
+  border-radius: var(--radius);
+  background: oklch(0.888 0.107 128);
+  box-shadow: var(--shadow-soft);
+}
+
+.stats-card h2 {
+  margin-bottom: 18px;
+  font-size: 22px;
+  color: var(--green-deep);
+}
+
+.stats-row {
+  display: flex;
+  gap: 24px;
+  color: var(--green-deep);
+}
+
+.stat-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 760;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 820;
+}
+
+.stats-plant {
+  position: absolute;
+  right: 18px;
+  bottom: 0;
+  width: 122px;
+  height: 156px;
+}
+
+.stats-plant::before {
+  content: "";
+  position: absolute;
+  left: 32px;
+  bottom: 0;
+  width: 58px;
+  height: 54px;
+  border-radius: 5px 5px 22px 22px;
+  background: oklch(0.73 0.052 72);
+  box-shadow: inset -10px 0 0 rgba(99, 75, 45, .08);
+}
+
+.stats-plant::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 42px;
+  width: 122px;
+  height: 102px;
+  background:
+    radial-gradient(ellipse at 45% 92%, oklch(0.36 0.103 142) 0 22%, transparent 23%),
+    radial-gradient(ellipse at 28% 52%, oklch(0.47 0.112 143) 0 22%, transparent 23%),
+    radial-gradient(ellipse at 68% 44%, oklch(0.52 0.118 136) 0 24%, transparent 25%),
+    radial-gradient(ellipse at 46% 20%, oklch(0.58 0.124 134) 0 22%, transparent 23%),
+    radial-gradient(ellipse at 77% 76%, oklch(0.42 0.096 144) 0 20%, transparent 21%);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 62px;
+  color: var(--green-deep);
+  font-weight: 760;
+  text-decoration: none;
+}
+
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-row h2 {
+  color: var(--green-deep);
+  font-size: 19px;
+}
+
+.view-link {
+  color: var(--faint);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.listing-card {
+  min-height: 214px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.listing-image {
+  position: relative;
+  display: grid;
+  height: 132px;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 7px;
+  background: oklch(0.975 0.011 106);
+  overflow: hidden;
+}
+
+.plant-art {
+  position: relative;
+  width: 92px;
+  height: 108px;
+}
+
+.plant-art::before {
+  content: "";
+  position: absolute;
+  left: 38px;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px 4px 13px 13px;
+  background: oklch(0.78 0.036 76);
+}
+
+.plant-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 24%, var(--leaf-light) 0 16%, transparent 17%),
+    radial-gradient(ellipse at 30% 38%, var(--leaf) 0 17%, transparent 18%),
+    radial-gradient(ellipse at 69% 38%, var(--leaf) 0 17%, transparent 18%),
+    radial-gradient(ellipse at 40% 58%, var(--leaf-deep) 0 18%, transparent 19%),
+    radial-gradient(ellipse at 62% 58%, var(--leaf-deep) 0 18%, transparent 19%);
+}
+
+.plant-a {
+  --leaf-light: oklch(0.67 0.126 139);
+  --leaf: oklch(0.49 0.111 142);
+  --leaf-deep: oklch(0.34 0.079 146);
+}
+
+.plant-b {
+  --leaf-light: oklch(0.62 0.061 126);
+  --leaf: oklch(0.44 0.055 132);
+  --leaf-deep: oklch(0.31 0.046 134);
+}
+
+.plant-c {
+  --leaf-light: oklch(0.64 0.101 128);
+  --leaf: oklch(0.48 0.092 134);
+  --leaf-deep: oklch(0.36 0.071 140);
+}
+
+.listing-card h3 {
+  color: oklch(0.28 0.031 126);
+  font-size: 14px;
+  font-weight: 760;
+  text-align: center;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.panel {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.panel h2 {
+  margin-bottom: 14px;
+  color: var(--green-deep);
+  font-size: 16px;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.badge-idle { color: oklch(0.52 0.018 122); background: oklch(0.935 0.012 116); }
+.badge-logging_in { color: oklch(0.53 0.105 76); background: oklch(0.932 0.061 86); }
+.badge-logged_in { color: var(--green-deep); background: oklch(0.9 0.072 132); }
+.badge-scraping { color: oklch(0.45 0.09 248); background: oklch(0.925 0.042 245); }
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.field input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  color: var(--text);
+  background: oklch(0.986 0.006 104);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 16px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.seller-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.seller-card h3 {
+  margin-bottom: 12px;
+  color: var(--green);
+  font-size: 13px;
+}
+
+.seller-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faces {
+  display: flex;
+  min-width: 84px;
+}
+
+.face {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  margin-right: -8px;
+  place-items: center;
+  border: 2px solid var(--panel);
+  border-radius: 999px;
+  color: oklch(0.32 0.035 126);
+  background: oklch(0.91 0.06 92);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.seller-meta {
+  flex: 1;
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.seller-meta strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.right-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px 28px 32px 0;
+}
+
+.activity-card,
+.log-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.activity-list {
+  display: grid;
+  gap: 18px;
+}
+
+.activity-item {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.activity-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--green-deep);
+  background: oklch(0.925 0.065 112);
+  font-weight: 800;
+}
+
+.activity-title {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 740;
+}
+
+.activity-sub {
+  margin-top: 3px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.activity-time {
+  color: var(--faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.log-area {
+  height: 310px;
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid oklch(0.855 0.024 126);
+  border-radius: 7px;
+  background: oklch(0.22 0.025 130);
+  color: oklch(0.82 0.11 137);
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.log-area div {
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(226, 238, 218, .08);
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 1180px) {
+  .app-shell { grid-template-columns: 196px minmax(0, 1fr); }
+  .right-rail { grid-column: 2; padding: 0 32px 32px; }
+  .toolbar .search { width: 220px; }
+}
+
+@media (max-width: 860px) {
+  .app-shell { display: block; }
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 18px;
+  }
+  .help-card { display: none; }
+  .main, .right-rail { padding: 22px; }
+  .topbar, .hero-grid, .workbench { grid-template-columns: 1fr; display: grid; }
+  .toolbar { flex-wrap: wrap; }
+  .search { width: 100%; }
+  .listing-grid, .summary-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13c6 0 9-3 10-8 2 7-1 13-8 13H6"/><path d="M7 13c1.4 0 3.6 1.3 5 5"/></svg>
+      </span>
+      <span>采集台.</span>
+    </div>
+
+    <nav class="nav-section" aria-label="主导航">
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 16 0"/><path d="M12 12l4-4"/><path d="M4 12h3m10 0h3"/></svg>数据概览</a>
+      <a class="nav-item active" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>采集任务</a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-5 2-2 5 5-2 2-5Z"/></svg>竞品库</a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M5 6H3a4 4 0 0 0 4 4"/><path d="M19 6h2a4 4 0 0 1-4 4"/></svg>字段映射</a>
+    </nav>
+
+    <div class="nav-section">
+      <div class="nav-title">配置</div>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 2l.05.05a2 2 0 1 1-2.83 2.83l-.05-.05a1.8 1.8 0 0 0-2-.36 1.8 1.8 0 0 0-1.1 1.66V21a2 2 0 1 1-4 0v-.08A1.8 1.8 0 0 0 8.7 19.3a1.8 1.8 0 0 0-2 .36l-.05.05a2 2 0 1 1-2.83-2.83l.05-.05a1.8 1.8 0 0 0 .36-2 1.8 1.8 0 0 0-1.66-1.1H2.5a2 2 0 1 1 0-4h.08A1.8 1.8 0 0 0 4.2 8.6a1.8 1.8 0 0 0-.36-2l-.05-.05a2 2 0 1 1 2.83-2.83l.05.05a1.8 1.8 0 0 0 2 .36h.02A1.8 1.8 0 0 0 9.8 2.5V2.4a2 2 0 1 1 4 0v.08a1.8 1.8 0 0 0 1.1 1.66 1.8 1.8 0 0 0 2-.36l.05-.05a2 2 0 1 1 2.83 2.83l-.05.05a1.8 1.8 0 0 0-.36 2v.02a1.8 1.8 0 0 0 1.66 1.1h.08a2 2 0 1 1 0 4h-.08A1.8 1.8 0 0 0 19.4 15Z"/></svg>系统设置</a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg>采集报表</a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="m4 16 5-5 4 4 7-7"/><path d="M15 8h5v5"/></svg>价格趋势</a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3V5Z"/></svg>通知记录</a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>账号授权</a>
+    </div>
+
+    <div class="help-card">
+      <span class="help-badge">?</span>
+      <strong>操作提示</strong>
+      <p>采集前先确认 Amazon 登录状态。异常会保留在右侧运行日志，便于复盘。</p>
+      <button class="btn btn-quiet" type="button">查看指引</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Amazon 竞品采集工作台</h1>
+        <p class="eyebrow">从飞书 Base 读取链接，采集商品信息并回写字段。</p>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索记录 ID / ASIN / 任务" aria-label="搜索记录 ID / ASIN / 任务">
+        </label>
+        <button class="icon-button" type="button" aria-label="筛选"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg></button>
+        <button class="icon-button" type="button" aria-label="消息"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3V5Z"/></svg></button>
+        <button class="icon-button" type="button" aria-label="通知"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
+        <div class="avatar" aria-label="用户头像">采</div>
+      </div>
+    </header>
+
+    <section class="hero-grid" aria-label="Overview">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-kicker">Amazon competitor ops</div>
+          <h2>把竞品采集流程做成稳定的工作台</h2>
+          <p>登录 Amazon 后按飞书记录批量采集标题、五点描述、规格参数、详情和主图，并写回同一条记录。</p>
+          <div class="actions">
+            <button class="btn btn-primary" id="openBtn" onclick="doOpen()">打开浏览器</button>
+            <button class="btn btn-secondary hidden" id="confirmBtn" onclick="doConfirm()">我已登录</button>
+            <button class="btn btn-secondary" type="button" onclick="document.getElementById('scrapeCard').scrollIntoView({behavior:'smooth', block:'center'})">查看采集设置</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-card">
+        <h2>今日概览</h2>
+        <div class="stats-row">
+          <div><span class="stat-label">待处理</span><span class="stat-value">4 条</span></div>
+          <div><span class="stat-label">本月采集</span><span class="stat-value">173 条</span></div>
+        </div>
+        <a class="text-link" href="#scrapeCard">进入采集设置 &rarr;</a>
+        <div class="stats-plant" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-row">
+        <h2>可扩展能力</h2>
+        <a class="view-link" href="#">查看全部 &rarr;</a>
+      </div>
+      <div class="listing-grid">
+        <article class="listing-card">
+          <div class="listing-image"><span class="plant-art plant-a" role="img" aria-label="任务队列"></span></div>
+          <h3>任务队列</h3>
+        </article>
+        <article class="listing-card">
+          <div class="listing-image"><span class="plant-art plant-b" role="img" aria-label="字段覆盖率"></span></div>
+          <h3>字段覆盖率</h3>
+        </article>
+        <article class="listing-card">
+          <div class="listing-image"><span class="plant-art plant-c" role="img" aria-label="图片处理"></span></div>
+          <h3>图片处理</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="采集工作台">
+      <div class="panel">
+        <div class="status-line">
+          <h2>浏览器会话</h2>
+          <span id="statusBadge" class="badge badge-idle">空闲</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-quiet" type="button" onclick="doClose()">关闭浏览器</button>
+          <button class="btn btn-primary hidden" id="scrapeShortcut" type="button" onclick="document.getElementById('scrapeBtn').click()">开始执行</button>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="scrapeCard">
+        <h2>采集设置</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="limit">记录数量</label>
+            <input type="number" id="limit" value="1" min="1" max="100">
+          </div>
+          <div class="field">
+            <label for="recordId">指定记录 ID</label>
+            <input type="text" id="recordId" placeholder="recxxxx">
+          </div>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="skipImages" checked>
+          跳过图片下载
+        </label>
+        <button class="btn btn-primary" id="scrapeBtn" onclick="doScrape()">开始采集</button>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="扩展模块摘要">
+      <article class="seller-card">
+        <div class="section-row">
+          <h3>飞书写入</h3>
+          <a class="view-link" href="#">查看详情 &rarr;</a>
+        </div>
+        <div class="seller-content">
+          <div class="faces"><span class="face">标</span><span class="face">图</span><span class="face">参</span><span class="face">答</span></div>
+          <div class="seller-meta"><strong>8 个字段可回写</strong>标题、主图、参数、Alexa 问答</div>
+        </div>
+      </article>
+
+      <article class="seller-card">
+        <div class="section-row">
+          <h3>异常复跑</h3>
+          <a class="view-link" href="#">查看详情 &rarr;</a>
+        </div>
+        <div class="seller-content">
+          <div class="faces"><span class="face">登</span><span class="face">超</span><span class="face">图</span><span class="face">写</span></div>
+          <div class="seller-meta"><strong>4 类错误可归因</strong>登录、超时、图片、写入失败</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <aside class="right-rail">
+    <section class="activity-card">
+      <div class="section-row">
+        <h2>最近任务</h2>
+        <a class="view-link" href="#">查看全部 &rarr;</a>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item"><span class="activity-avatar">链</span><div><div class="activity-title">链接读取</div><div class="activity-sub">从飞书 Base 拉取待采集记录</div></div><span class="activity-time">5 分钟前</span></div>
+        <div class="activity-item"><span class="activity-avatar">登</span><div><div class="activity-title">登录检测</div><div class="activity-sub">检查 Amazon 会话是否有效</div></div><span class="activity-time">3 分钟前</span></div>
+        <div class="activity-item"><span class="activity-avatar">参</span><div><div class="activity-title">参数提取</div><div class="activity-sub">解析规格、详情和五点描述</div></div><span class="activity-time">5 分钟前</span></div>
+        <div class="activity-item"><span class="activity-avatar">图</span><div><div class="activity-title">主图处理</div><div class="activity-sub">下载并上传主图 1 到 7</div></div><span class="activity-time">8 分钟前</span></div>
+        <div class="activity-item"><span class="activity-avatar">问</span><div><div class="activity-title">Alexa 问答</div><div class="activity-sub">生成商品问答补充信息</div></div><span class="activity-time">2 分钟前</span></div>
+        <div class="activity-item"><span class="activity-avatar">写</span><div><div class="activity-title">飞书回写</div><div class="activity-sub">将采集结果写入原记录</div></div><span class="activity-time">6 分钟前</span></div>
+      </div>
+    </section>
+
+    <section class="log-card">
+      <div class="section-row">
+        <h2>运行日志</h2>
+        <a class="view-link" href="#">实时</a>
+      </div>
+      <div class="log-area" id="logArea"></div>
+    </section>
+  </aside>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const logArea = $('logArea');
+
+function addLog(msg) {
+  const div = document.createElement('div');
+  div.textContent = msg;
+  logArea.appendChild(div);
+  logArea.scrollTop = logArea.scrollHeight;
+}
+
+const labels = {
+  idle: '空闲',
+  logging_in: '等待登录',
+  logged_in: '已登录',
+  scraping: '采集中'
+};
+
+function updateUI(s) {
+  $('statusBadge').textContent = labels[s] || s;
+  $('statusBadge').className = 'badge badge-' + s;
+  $('openBtn').disabled = s !== 'idle';
+  $('confirmBtn').classList.toggle('hidden', s !== 'logging_in');
+  $('scrapeCard').classList.toggle('hidden', s !== 'logged_in' && s !== 'scraping');
+  $('scrapeShortcut').classList.toggle('hidden', s !== 'logged_in');
+  $('scrapeBtn').disabled = s !== 'logged_in';
+  $('scrapeBtn').textContent = s === 'scraping' ? '采集中...' : '开始采集';
+}
+
+if (window.location.protocol !== 'about:') {
+  new EventSource('/api/stream').onmessage = e => addLog(e.data);
+}
+
+setInterval(() => fetch('/api/status').then(r => r.json()).then(d => updateUI(d.status)).catch(() => {}), 2000);
+fetch('/api/status').then(r => r.json()).then(d => updateUI(d.status)).catch(() => {});
+
+async function doOpen() {
+  $('openBtn').disabled = true;
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const d = await r.json();
+    if (!d.ok) {
+      alert(d.error);
+      $('openBtn').disabled = false;
+    }
+  } catch (e) {
+      alert('请求失败: ' + e.message);
+    $('openBtn').disabled = false;
+  }
+}
+
+async function doConfirm() {
+  await fetch('/api/confirm-login', { method: 'POST' });
+  addLog('用户已确认 Amazon 登录');
+}
+
+async function doScrape() {
+  $('scrapeBtn').disabled = true;
+  try {
+    const r = await fetch('/api/scrape', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        limit: parseInt($('limit').value, 10) || 1,
+        record_id: $('recordId').value.trim(),
+        skip_images: $('skipImages').checked,
+      }),
+    });
+    const d = await r.json();
+    if (!d.ok) {
+      alert(d.error);
+      $('scrapeBtn').disabled = false;
+    }
+  } catch (e) {
+      alert('请求失败: ' + e.message);
+    $('scrapeBtn').disabled = false;
+  }
+}
+
+async function doClose() {
+  await fetch('/api/close', { method: 'POST' });
+  addLog('浏览器会话已关闭');
+}
+</script>
+</body>
+</html>

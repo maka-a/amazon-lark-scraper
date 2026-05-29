@@ -1,0 +1,8 @@
+.browser_data/
+.pytest_cache/
+__pycache__/
+.lark_payloads/
+output/
+debug_amazon/
+.claude/
+*.pyc
